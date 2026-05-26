@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ book ? 'Edit Book' : 'New Book' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Cancel</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Book Name *</ion-label>
+    <ion-input [(ngModel)]="name" placeholder="e.g. Main Office Cash"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Description</ion-label>
+    <ion-textarea [(ngModel)]="description" rows="3"></ion-textarea>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Currency</ion-label>
+    <ion-select [(ngModel)]="currency">
+      <ion-select-option value="INR">INR (₹)</ion-select-option>
+      <ion-select-option value="USD">USD ($)</ion-select-option>
+      <ion-select-option value="EUR">EUR (€)</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-button expand="block" class="ion-margin-top" (click)="save()" [disabled]="!name.trim()">
+    {{ book ? 'Update' : 'Create' }} Book
+  </ion-button>
+</ion-content>

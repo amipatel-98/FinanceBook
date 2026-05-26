@@ -1,0 +1,75 @@
+.book-item__desc {
+  margin-bottom: 4px !important;
+}
+
+.book-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px !important;
+  color: var(--ion-color-medium) !important;
+  margin-top: 2px !important;
+}
+
+.book-item__members {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  ion-icon {
+    font-size: 14px;
+    vertical-align: middle;
+  }
+}
+
+.book-item__updated {
+  color: var(--ion-color-medium-shade);
+}
+
+.book-list-item {
+  --inner-padding-end: 8px;
+}
+
+.book-item__end {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.book-item__action-btn {
+  margin: 0;
+  --padding-start: 4px;
+  --padding-end: 4px;
+  height: 36px;
+  margin-left: 10px;
+
+  ion-icon {
+    font-size: 20px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.book-item__balance {
+  text-align: right;
+  min-width: 100px;
+  padding-left: 4px;
+
+  strong {
+    display: block;
+    font-size: 15px;
+  }
+
+  small {
+    color: var(--ion-color-medium);
+  }
+}
+
+.empty-action {
+  padding: 0 24px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.text-success { color: var(--ion-color-success); }
+.text-danger { color: var(--ion-color-danger); }

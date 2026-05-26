@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/book/' + bookId"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Members</ion-title>
+    <ion-buttons slot="end" *ngIf="permissions.canManageMembers(bookId)">
+      <ion-button (click)="openInviteModal()">
+        <ion-icon name="person-add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-title size="small">{{ bookName }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-content">
+    <ion-card *ngIf="permissions.canManageMembers(bookId)" button class="invite-banner" (click)="openInviteModal()">
+      <ion-card-content>
+        <ion-icon name="person-add-outline" color="primary"></ion-icon>
+        <div>
+          <h3>Invite Member</h3>
+          <p>Add by email, mobile, or contacts · choose role · share signup link</p>
+        </div>
+        <ion-icon name="chevron-forward" class="invite-banner__arrow"></ion-icon>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-list-header>
+      <ion-label>Book Members ({{ members.length }})</ion-label>
+    </ion-list-header>
+
+    <ion-list>
+      <ion-item-sliding *ngFor="let member of members">
+        <ion-item>
+          <ion-avatar slot="start">
+            <div class="avatar-placeholder">{{ member.userName.charAt(0) }}</div>
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ member.userName }}</h2>
+            <p *ngIf="member.userEmail">{{ member.userEmail }}</p>
+            <p *ngIf="member.userPhone">{{ member.userPhone }}</p>
+            <p class="member-status" *ngIf="member.status === 'pending'">
+              <ion-text color="warning">Pending signup</ion-text>
+            </p>
+          </ion-label>
+          <ion-badge slot="end" [color]="member.status === 'active' ? 'success' : 'warning'">
+            {{ member.role | roleLabel }}
+          </ion-badge>
+        </ion-item>
+        <ion-item-options side="end" *ngIf="permissions.canManageMembers(bookId)">
+          <ion-item-option color="primary" (click)="resendInvite(member)" *ngIf="member.status === 'pending'">
+            <ion-icon name="share-outline" slot="icon-only"></ion-icon>
+          </ion-item-option>
+          <ion-item-option color="tertiary" (click)="resendInvite(member)" *ngIf="member.status === 'active'">
+            <ion-icon name="link-outline" slot="icon-only"></ion-icon>
+          </ion-item-option>
+          <ion-item-option (click)="changeRole(member)">
+            <ion-icon name="shield-outline" slot="icon-only"></ion-icon>
+          </ion-item-option>
+          <ion-item-option color="danger" (click)="removeMember(member)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+
+    <ion-card class="role-info">
+      <ion-card-header>
+        <ion-card-title>Role Permissions</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Book Admin</strong> — Full book control, members, entries</p>
+        <p><strong>Data Operator</strong> — Add &amp; edit cash in/out entries</p>
+        <p><strong>Viewer</strong> — View entries and reports only</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="permissions.canManageMembers(bookId)">
+    <ion-fab-button (click)="openInviteModal()">
+      <ion-icon name="person-add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

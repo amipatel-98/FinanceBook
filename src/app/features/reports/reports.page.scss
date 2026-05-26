@@ -1,0 +1,39 @@
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+
+  &__full { grid-column: 1 / -1; }
+}
+
+.export-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.report-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 12px;
+  min-width: 120px;
+}
+
+.text-success { color: var(--ion-color-success); }
+.text-danger { color: var(--ion-color-danger); }
+
+@media (max-width: 576px) {
+  .export-actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Cash Books</ion-title>
+    <ion-buttons slot="end" *ngIf="permissions.canCreateBook()">
+      <ion-button (click)="addBook()">
+        <ion-icon name="add" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-content">
+    <ion-list *ngIf="summaries.length; else empty">
+      <ion-item
+        *ngFor="let s of summaries"
+        button
+        detail
+        (click)="openBook(s.book.id)"
+        class="book-list-item">
+        <ion-icon name="book" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <h2>{{ s.book.name }}</h2>
+          <p class="book-item__desc">{{ s.book.description || 'No description' }}</p>
+          <p class="book-item__meta">
+            <span *ngIf="s.memberCount > 0" class="book-item__members">
+              <ion-icon name="people-outline"></ion-icon>
+              {{ s.memberCount }} member{{ s.memberCount === 1 ? '' : 's' }}
+            </span>
+            <span *ngIf="s.memberCount > 0 && s.lastUpdatedAt"> · </span>
+            <span *ngIf="s.lastUpdatedAt" class="book-item__updated">
+              Updated {{ s.lastUpdatedAt | timeAgo }}
+            </span>
+          </p>
+        </ion-label>
+        <div slot="end" class="book-item__end">
+          <!-- <ion-button
+            *ngIf="permissions.canManageBook(s.book.id)"
+            fill="clear"
+            class="book-item__action-btn"
+            (click)="openBookActions($event, s.book)"
+            aria-label="Book actions">
+            <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+          </ion-button> -->
+          <div class="book-item__balance">
+            <strong [class.text-success]="s.netBalance >= 0" [class.text-danger]="s.netBalance < 0">
+              {{ s.netBalance | currencyInr }}
+            </strong>
+            <small>{{ s.entryCount }} entries</small>
+          </div>
+          <ion-button
+            *ngIf="permissions.canManageBook(s.book.id)"
+            fill="clear"
+            class="book-item__action-btn"
+            (click)="openBookActions($event, s.book)"
+            aria-label="Book actions">
+            <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-item>
+    </ion-list>
+
+    <ng-template #empty>
+      <app-empty-state icon="book-outline" title="No books" message="Add your first cash book to get started"></app-empty-state>
+      <div class="empty-action" *ngIf="permissions.canCreateBook()">
+        <ion-button expand="block" (click)="addBook()">Create Book</ion-button>
+      </div>
+    </ng-template>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="permissions.canCreateBook() && summaries.length">
+    <ion-fab-button (click)="addBook()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

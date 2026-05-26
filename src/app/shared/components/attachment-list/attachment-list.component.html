@@ -1,0 +1,41 @@
+<div class="attachment-list" *ngIf="attachments.length">
+  <div
+    class="attachment-card"
+    *ngFor="let att of attachments"
+    (click)="openAttachment(att)"
+    [class.attachment-card--pdf]="att.type === 'pdf'">
+    <button
+      *ngIf="editable"
+      type="button"
+      class="attachment-card__remove"
+      (click)="onRemove(att.id, $event)"
+      aria-label="Remove attachment">
+      <ion-icon name="close-circle"></ion-icon>
+    </button>
+
+    <div class="attachment-card__preview" *ngIf="att.type === 'image'">
+      <img [src]="att.dataUrl" [alt]="att.name" loading="lazy" />
+    </div>
+
+    <div class="attachment-card__preview attachment-card__preview--pdf" *ngIf="att.type === 'pdf'">
+      <embed
+        [src]="getPdfPreviewUrl(att)"
+        type="application/pdf"
+        class="pdf-thumb-embed"
+        [title]="att.name" />
+      <span class="pdf-thumb-badge">
+        <ion-icon name="document-text-outline"></ion-icon>
+        PDF
+      </span>
+    </div>
+
+    <div class="attachment-card__meta">
+      <ion-icon [name]="att.type === 'pdf' ? 'document-outline' : 'image-outline'"></ion-icon>
+      <span class="attachment-card__name" [title]="att.name">{{ att.name }}</span>
+    </div>
+  </div>
+</div>
+
+<p class="attachment-list-empty" *ngIf="!attachments.length && editable">
+  No attachments yet. Use the file picker above to add images or PDFs.
+</p>

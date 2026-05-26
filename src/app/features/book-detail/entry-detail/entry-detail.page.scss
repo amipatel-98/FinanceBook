@@ -1,0 +1,117 @@
+.entry-detail {
+  .amount-hero {
+    text-align: center;
+    padding: 28px 16px 24px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+
+    &--in {
+      background: rgba(var(--ion-color-success-rgb), 0.12);
+
+      .amount-hero__sign,
+      .amount-hero__value {
+        color: var(--ion-color-success);
+      }
+    }
+
+    &--out {
+      background: rgba(var(--ion-color-danger-rgb), 0.12);
+
+      .amount-hero__sign,
+      .amount-hero__value {
+        color: var(--ion-color-danger);
+      }
+    }
+
+    &__sign {
+      font-size: 28px;
+      font-weight: 300;
+      vertical-align: top;
+    }
+
+    &__value {
+      font-size: 36px;
+      font-weight: 700;
+    }
+  }
+
+  .detail-list {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+
+    ion-label p {
+      font-size: 12px;
+      color: var(--ion-color-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    ion-label h2 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  .detail-section {
+    margin-bottom: 20px;
+
+    h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ion-color-medium);
+      margin: 0 0 8px 4px;
+    }
+  }
+
+  .audit-card {
+    margin-bottom: 24px;
+
+    .audit-row {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--ion-color-light-shade);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      ion-icon {
+        font-size: 24px;
+        margin-top: 2px;
+      }
+
+      strong {
+        display: block;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--ion-color-medium);
+        letter-spacing: 0.3px;
+      }
+
+      p {
+        margin: 4px 0 2px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      small {
+        color: var(--ion-color-medium);
+        font-size: 13px;
+      }
+
+      &--muted p {
+        font-weight: 400;
+        color: var(--ion-color-medium);
+      }
+    }
+  }
+
+  .edit-btn {
+    height: 48px;
+    --border-radius: 10px;
+    margin-bottom: 24px;
+  }
+}

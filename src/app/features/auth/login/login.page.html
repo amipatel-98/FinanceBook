@@ -1,0 +1,51 @@
+<ion-content class="login-page" fullscreen>
+  <div class="login-page__container">
+    <div class="login-page__brand">
+      <div class="login-page__logo">
+        <ion-icon name="wallet-outline"></ion-icon>
+      </div>
+      <h1>FinanceBook</h1>
+      <p>Manage cash in &amp; cash out with ease</p>
+    </div>
+
+    <ion-card class="login-page__card">
+      <ion-card-header>
+        <ion-card-title>Sign in</ion-card-title>
+        <ion-card-subtitle>Use demo credentials below</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <form (ngSubmit)="login()">
+          <ion-item lines="full">
+            <ion-label position="stacked">Email</ion-label>
+            <ion-input type="email" [(ngModel)]="email" name="email" placeholder="you@example.com"></ion-input>
+          </ion-item>
+          <ion-item lines="full">
+            <ion-label position="stacked">Password</ion-label>
+            <ion-input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password"></ion-input>
+            <ion-button fill="clear" slot="end" type="button" (click)="showPassword = !showPassword">
+              <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </ion-button>
+          </ion-item>
+          <ion-button expand="block" type="submit" class="login-page__submit" [disabled]="loading">
+            <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+            <span *ngIf="!loading">Sign In</span>
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="login-page__demo">
+      <h3>Demo accounts</h3>
+      <ion-list lines="none">
+        <ion-item button *ngFor="let demo of demoUsers" (click)="fillDemo(demo.email, demo.password)">
+          <ion-icon name="person-circle-outline" slot="start" color="primary"></ion-icon>
+          <ion-label>
+            <h3>{{ demo.role }}</h3>
+            <p>{{ demo.email }}</p>
+          </ion-label>
+          <ion-note slot="end">Tap to fill</ion-note>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>

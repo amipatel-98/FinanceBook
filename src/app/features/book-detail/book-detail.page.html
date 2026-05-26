@@ -1,0 +1,102 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/books"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ book?.name }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToReports()" aria-label="Reports">
+        <ion-icon name="bar-chart-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button (click)="goToMembers()" aria-label="Members">
+        <ion-icon name="people-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar *ngIf="summary" class="summary-toolbar">
+    <div class="summary-row">
+      <div><small>Cash In</small><strong class="text-success">{{ summary.totalIn | currencyInr }}</strong></div>
+      <div><small>Cash Out</small><strong class="text-danger">{{ summary.totalOut | currencyInr }}</strong></div>
+      <div><small>Net</small><strong>{{ summary.netBalance | currencyInr }}</strong></div>
+    </div>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="filterType">
+      <ion-segment-button value="all"><ion-label>All</ion-label></ion-segment-button>
+      <ion-segment-button [value]="'cash_in'"><ion-label>Cash In</ion-label></ion-segment-button>
+      <ion-segment-button [value]="'cash_out'"><ion-label>Cash Out</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="book-detail-content">
+  <div class="page-content book-detail-scroll">
+    <div class="quick-actions">
+      <ion-card button class="quick-actions__card" (click)="goToReports()">
+        <ion-card-content>
+          <ion-icon name="bar-chart-outline" color="primary"></ion-icon>
+          <div>
+            <h3>Reports</h3>
+            <p>View &amp; download Excel / PDF</p>
+          </div>
+          <ion-icon name="chevron-forward" class="quick-actions__arrow"></ion-icon>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card button class="quick-actions__card" (click)="goToMembers()">
+        <ion-card-content>
+          <ion-icon name="people-outline" color="secondary"></ion-icon>
+          <div>
+            <h3>Members</h3>
+            <p *ngIf="permissions.canManageMembers(bookId)">Invite &amp; manage roles</p>
+            <p *ngIf="!permissions.canManageMembers(bookId)">View book members</p>
+          </div>
+          <ion-icon name="chevron-forward" class="quick-actions__arrow"></ion-icon>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="entries-header">
+      <h3>Transactions</h3>
+    </div>
+
+    <ion-list *ngIf="filteredEntries.length; else noEntries" class="entries-list">
+      <ion-item-sliding *ngFor="let entry of filteredEntries">
+        <ion-item button (click)="openEntryDetail(entry)" detail>
+          <ion-icon
+            [name]="entry.type === 'cash_in' ? 'arrow-down-circle' : 'arrow-up-circle'"
+            [color]="entry.type === 'cash_in' ? 'success' : 'danger'"
+            slot="start">
+          </ion-icon>
+          <ion-label>
+            <h2>{{ entry.contact }}</h2>
+            <p>{{ entry.category }} · {{ entry.paymentMode | paymentModeLabel }} · {{ entry.date }}</p>
+            <p *ngIf="entry.remark" class="remark">{{ entry.remark }}</p>
+          </ion-label>
+          <ion-note slot="end" [class.text-success]="entry.type === 'cash_in'" [class.text-danger]="entry.type === 'cash_out'">
+            {{ entry.type === 'cash_in' ? '+' : '-' }}{{ entry.amount | currencyInr }}
+          </ion-note>
+        </ion-item>
+      </ion-item-sliding>
+    </ion-list>
+
+    <ng-template #noEntries>
+      <app-empty-state icon="receipt-outline" title="No entries" message="Add cash in or cash out transactions"></app-empty-state>
+    </ng-template>
+  </div>
+</ion-content>
+
+<ion-footer class="book-detail-footer" *ngIf="permissions.canAddEntry(bookId)">
+  <ion-toolbar>
+    <div class="add-entry-row">
+      <button type="button" class="add-entry-btn add-entry-btn--in" (click)="addEntry(EntryType.CashIn)">
+        <ion-icon name="arrow-down-circle-outline"></ion-icon>
+        <span>Cash In</span>
+      </button>
+      <button type="button" class="add-entry-btn add-entry-btn--out" (click)="addEntry(EntryType.CashOut)">
+        <ion-icon name="arrow-up-circle-outline"></ion-icon>
+        <span>Cash Out</span>
+      </button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

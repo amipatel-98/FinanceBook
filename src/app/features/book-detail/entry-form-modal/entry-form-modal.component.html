@@ -1,0 +1,143 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ entry ? 'Edit Entry' : (type === 'cash_in' ? 'Cash In' : 'Cash Out') }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Cancel</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding entry-form">
+  <ion-segment [(ngModel)]="type" *ngIf="entry">
+    <ion-segment-button [value]="'cash_in'"><ion-label>Cash In</ion-label></ion-segment-button>
+    <ion-segment-button [value]="'cash_out'"><ion-label>Cash Out</ion-label></ion-segment-button>
+  </ion-segment>
+
+  <div class="entry-type-badge" *ngIf="!entry" [class.entry-type-badge--in]="isCashIn" [class.entry-type-badge--out]="!isCashIn">
+    <ion-icon [name]="isCashIn ? 'arrow-down-circle-outline' : 'arrow-up-circle-outline'"></ion-icon>
+    {{ isCashIn ? 'Cash In' : 'Cash Out' }}
+  </div>
+
+  <ion-item class="amount-item" [class.amount-item--in]="isCashIn" [class.amount-item--out]="!isCashIn">
+    <ion-label position="stacked">Amount *</ion-label>
+    <ion-input
+      type="number"
+      [(ngModel)]="amount"
+      placeholder="0"
+      class="amount-input">
+    </ion-input>
+  </ion-item>
+
+  <div class="section-label">Payment Mode</div>
+  <div class="payment-modes">
+    <button
+      type="button"
+      class="payment-chip"
+      *ngFor="let mode of primaryPaymentModes"
+      [class.payment-chip--active]="paymentMode === mode.value"
+      (click)="selectPaymentMode(mode.value)">
+      <ion-icon [name]="mode.icon"></ion-icon>
+      {{ mode.label }}
+    </button>
+    <button type="button" class="payment-chip payment-chip--more" (click)="toggleMorePaymentModes()">
+      <ion-icon [name]="showMorePaymentModes ? 'chevron-up' : 'chevron-down'"></ion-icon>
+      {{ showMorePaymentModes ? 'Less' : 'More' }}
+    </button>
+  </div>
+  <div class="payment-modes payment-modes--more" *ngIf="showMorePaymentModes">
+    <button
+      type="button"
+      class="payment-chip"
+      *ngFor="let mode of morePaymentModes"
+      [class.payment-chip--active]="paymentMode === mode.value"
+      (click)="selectPaymentMode(mode.value)">
+      <ion-icon [name]="mode.icon"></ion-icon>
+      {{ mode.label }}
+    </button>
+  </div>
+
+  <div class="section-label">Contact</div>
+
+  <ion-card *ngIf="selectedContact" class="selected-contact-card">
+    <ion-card-content>
+      <div class="selected-contact-card__body">
+        <ion-icon name="person-circle-outline" color="primary"></ion-icon>
+        <div>
+          <strong>{{ selectedContact.name }}</strong>
+          <p>{{ selectedContact.countryCode }} {{ selectedContact.phone }}</p>
+          <ion-badge color="tertiary">{{ selectedContact.type | contactTypeLabel }}</ion-badge>
+        </div>
+      </div>
+      <ion-button fill="clear" size="small" color="medium" (click)="clearContact()">Change</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="contact-actions" *ngIf="!selectedContact">
+    <ion-button expand="block" fill="outline" (click)="openAddManualContact()">
+      <ion-icon name="create-outline" slot="start"></ion-icon>
+      Add Manually
+    </ion-button>
+    <ion-button expand="block" fill="outline" color="secondary" (click)="openPickFromContacts()">
+      <ion-icon name="people-outline" slot="start"></ion-icon>
+      From Contacts
+    </ion-button>
+  </div>
+
+  <ion-item *ngIf="savedContacts.length && !selectedContact">
+    <ion-label position="stacked">Or select saved contact</ion-label>
+    <ion-select placeholder="Choose contact" (ionChange)="onSavedContactChange($any($event).detail.value)">
+      <ion-select-option *ngFor="let c of savedContacts" [value]="c.id">
+        {{ c.name }} · {{ c.countryCode }} {{ c.phone }} ({{ c.type | contactTypeLabel }})
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Date</ion-label>
+    <ion-input type="date" [(ngModel)]="date"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Category</ion-label>
+    <ion-select [(ngModel)]="category">
+      <ion-select-option *ngFor="let c of categories" [value]="c">{{ c }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <div class="inline-add">
+    <ion-input [(ngModel)]="newCategory" placeholder="Add custom category"></ion-input>
+    <ion-button fill="outline" size="small" (click)="addNewCategory()">Add</ion-button>
+  </div>
+  <ion-item>
+    <ion-label position="stacked">Remark</ion-label>
+    <ion-textarea [(ngModel)]="remark" rows="2"></ion-textarea>
+  </ion-item>
+
+  <div class="section-label">Attachments (Image / PDF)</div>
+  <label class="file-picker">
+    <input type="file" accept="image/*,.pdf" (change)="onFileSelected($event)" hidden />
+    <ion-icon name="cloud-upload-outline"></ion-icon>
+    <span>Choose image or PDF</span>
+  </label>
+  <app-attachment-list
+    [attachments]="attachments"
+    [editable]="true"
+    (remove)="removeAttachment($event)">
+  </app-attachment-list>
+
+  <div class="section-label">Custom Fields</div>
+  <ion-item *ngFor="let field of customFields; let i = index">
+    <ion-label>
+      <strong>{{ field.key }}</strong>
+      <p>{{ field.value }}</p>
+    </ion-label>
+    <ion-button fill="clear" color="danger" slot="end" (click)="removeCustomField(i)">
+      <ion-icon name="trash-outline"></ion-icon>
+    </ion-button>
+  </ion-item>
+  <div class="inline-add">
+    <ion-input [(ngModel)]="newFieldKey" placeholder="Field name"></ion-input>
+    <ion-input [(ngModel)]="newFieldValue" placeholder="Value"></ion-input>
+    <ion-button fill="outline" size="small" (click)="addCustomField()">Add Field</ion-button>
+  </div>
+
+  <ion-button expand="block" class="ion-margin-top save-btn" (click)="save()" [disabled]="!amount || amount <= 0">
+    Save Entry
+  </ion-button>
+</ion-content>

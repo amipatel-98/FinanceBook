@@ -1,0 +1,24 @@
+.permission-block {
+  text-align: center;
+
+  ion-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    margin-bottom: 16px;
+  }
+}
+
+.contact-pick-list {
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--ion-color-light-shade);
+  border-radius: 12px;
+
+  ion-item.selected {
+    --background: rgba(var(--ion-color-primary-rgb), 0.08);
+  }
+}

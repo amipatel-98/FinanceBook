@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Add Contact</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Cancel</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Contact Name *</ion-label>
+    <ion-input [(ngModel)]="name" placeholder="Person or company name"></ion-input>
+  </ion-item>
+  <div class="phone-row">
+    <ion-item class="phone-row__code">
+      <ion-label position="stacked">Country Code</ion-label>
+      <ion-select [(ngModel)]="countryCode" interface="popover">
+        <ion-select-option *ngFor="let c of countryCodes" [value]="c.dial">{{ c.label }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item class="phone-row__number">
+      <ion-label position="stacked">Mobile Number *</ion-label>
+      <ion-input type="tel" [(ngModel)]="phone" placeholder="98765 43210"></ion-input>
+    </ion-item>
+  </div>
+  <ion-item>
+    <ion-label position="stacked">Contact Type *</ion-label>
+    <ion-select [(ngModel)]="contactType">
+      <ion-select-option *ngFor="let t of contactTypes" [value]="t.value">{{ t.label }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ion-button expand="block" class="ion-margin-top" (click)="save()" [disabled]="!name.trim() || !phone.trim()">
+    Add Contact
+  </ion-button>
+</ion-content>

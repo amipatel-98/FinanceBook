@@ -1,0 +1,54 @@
+.invite-banner {
+  margin-bottom: 16px;
+
+  ion-card-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+
+    > ion-icon:first-child {
+      font-size: 36px;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ion-color-medium);
+    }
+  }
+
+  &__arrow {
+    margin-left: auto;
+    font-size: 20px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.member-status {
+  margin-top: 4px !important;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ion-color-primary);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.role-info p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--ion-color-medium-shade);
+}

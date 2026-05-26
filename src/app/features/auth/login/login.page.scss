@@ -1,0 +1,98 @@
+.login-page {
+  --background: linear-gradient(160deg, #0f4c81 0%, #1a6b4a 50%, #0d3d2e 100%);
+
+  &__container {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__brand {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 24px;
+
+    h1 {
+      margin: 12px 0 4px;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      opacity: 0.85;
+    }
+  }
+
+  &__logo {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+      font-size: 40px;
+      color: #fff;
+    }
+  }
+
+  &__card {
+    margin: 0;
+    border-radius: 16px;
+  }
+
+  &__submit {
+    margin-top: 20px;
+    --border-radius: 10px;
+    height: 48px;
+  }
+
+  &__demo {
+    margin-top: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 8px 0;
+
+    h3 {
+      color: #fff;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 8px 16px 0;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    ion-list {
+      background: transparent;
+    }
+
+    ion-item {
+      --background: transparent;
+      --color: #fff;
+
+      h3, p {
+        color: #fff !important;
+      }
+
+      ion-note {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 11px;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .login-page__container {
+    padding-top: 48px;
+  }
+}

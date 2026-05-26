@@ -1,0 +1,183 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Invite Member</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-title size="small">{{ bookName }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="invite-modal">
+  <div class="ion-padding">
+    <p class="invite-modal__hint">Add a member, choose their book role, then send an invite link to sign up on CashBook.</p>
+
+    <ion-segment [(ngModel)]="addMethod" (ionChange)="onMethodChange()" scrollable>
+      <ion-segment-button value="manual">
+        <ion-label>Email</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="mobile">
+        <ion-label>Mobile</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="contacts">
+        <ion-label>Contacts</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="existing" *ngIf="availableUsers.length">
+        <ion-label>Existing</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Manual: name + email -->
+    <div class="invite-section" *ngIf="addMethod === 'manual'">
+      <h4>Add manually</h4>
+      <ion-item>
+        <ion-label position="stacked">Full Name *</ion-label>
+        <ion-input [(ngModel)]="name" placeholder="e.g. Rahul Sharma"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Email *</ion-label>
+        <ion-input type="email" [(ngModel)]="email" placeholder="name@example.com"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Mobile (optional)</ion-label>
+        <ion-input type="tel" [(ngModel)]="phone" placeholder="+91 98765 43210"></ion-input>
+      </ion-item>
+    </div>
+
+    <!-- Mobile -->
+    <div class="invite-section" *ngIf="addMethod === 'mobile'">
+      <h4>Add with mobile number</h4>
+      <ion-item>
+        <ion-label position="stacked">Full Name *</ion-label>
+        <ion-input [(ngModel)]="name" placeholder="Contact name"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Mobile Number *</ion-label>
+        <ion-input type="tel" [(ngModel)]="phone" placeholder="+91 98765 43210"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Email (optional)</ion-label>
+        <ion-input type="email" [(ngModel)]="email" placeholder="For invite backup"></ion-input>
+      </ion-item>
+    </div>
+
+    <!-- Contacts -->
+    <div class="invite-section" *ngIf="addMethod === 'contacts'">
+      <h4>Pick from contacts</h4>
+
+      <ion-card *ngIf="!contactsPermissionGranted" class="permission-card">
+        <ion-card-content>
+          <ion-icon name="people-circle-outline" color="primary"></ion-icon>
+          <div>
+            <h3>Contact permission required</h3>
+            <p>Allow access to pick members quickly from your phone contacts.</p>
+          </div>
+          <ion-button expand="block" (click)="requestContactPermission()">
+            <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+            Grant Contact Permission
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <ng-container *ngIf="contactsPermissionGranted">
+        <ion-searchbar
+          [(ngModel)]="contactSearch"
+          (ionInput)="filterContacts()"
+          placeholder="Search contacts"
+          debounce="200">
+        </ion-searchbar>
+
+        <ion-card *ngIf="selectedContact" class="selected-contact">
+          <ion-card-content>
+            <div class="selected-contact__info">
+              <ion-icon name="checkmark-circle" color="success"></ion-icon>
+              <div>
+                <strong>{{ selectedContact.name }}</strong>
+                <p *ngIf="selectedContact.phone">{{ selectedContact.phone }}</p>
+                <p *ngIf="selectedContact.email">{{ selectedContact.email }}</p>
+              </div>
+            </div>
+            <ion-button fill="clear" size="small" (click)="clearContactSelection()">Change</ion-button>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-list *ngIf="!selectedContact" class="contact-list">
+          <ion-list-header>
+            <ion-label>Quick add from contact</ion-label>
+          </ion-list-header>
+          <ion-item button *ngFor="let c of filteredContacts" (click)="selectContact(c)" detail>
+            <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h2>{{ c.name }}</h2>
+              <p>{{ c.phone || c.email || 'No phone/email' }}</p>
+            </ion-label>
+          </ion-item>
+          <app-empty-state
+            *ngIf="!filteredContacts.length"
+            icon="search-outline"
+            title="No contacts found"
+            message="Try a different search">
+          </app-empty-state>
+        </ion-list>
+
+        <ion-item *ngIf="selectedContact">
+          <ion-label position="stacked">Name</ion-label>
+          <ion-input [(ngModel)]="name"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="selectedContact">
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input type="email" [(ngModel)]="email"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="selectedContact">
+          <ion-label position="stacked">Mobile</ion-label>
+          <ion-input type="tel" [(ngModel)]="phone"></ion-input>
+        </ion-item>
+      </ng-container>
+    </div>
+
+    <!-- Existing app users -->
+    <div class="invite-section" *ngIf="addMethod === 'existing'">
+      <h4>Existing CashBook user</h4>
+      <ion-item>
+        <ion-label position="stacked">Select user</ion-label>
+        <ion-select [(ngModel)]="selectedUserId" (ionChange)="onExistingUserChange()" placeholder="Choose user">
+          <ion-select-option *ngFor="let u of availableUsers" [value]="u.id">
+            {{ u.name }} — {{ u.email }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <!-- Role selection -->
+    <div class="invite-section role-section">
+      <h4>Book role *</h4>
+      <ion-radio-group [(ngModel)]="selectedRole">
+        <ion-item *ngFor="let r of bookRoles" lines="full">
+          <ion-radio [value]="r.value" slot="start"></ion-radio>
+          <ion-label>
+            <h3>{{ r.label }}</h3>
+            <p>{{ r.desc }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-radio-group>
+    </div>
+
+    <ion-button
+      expand="block"
+      class="invite-btn"
+      (click)="sendInvite()"
+      [disabled]="!canInvite() || inviting">
+      <ion-spinner *ngIf="inviting" name="crescent"></ion-spinner>
+      <span *ngIf="!inviting">
+        <ion-icon name="paper-plane-outline" slot="start"></ion-icon>
+        Invite &amp; Share Link
+      </span>
+    </ion-button>
+
+    <p class="invite-modal__footer">
+      The member will receive a link to <strong>sign up on CashBook</strong> and join this book.
+    </p>
+  </div>
+</ion-content>

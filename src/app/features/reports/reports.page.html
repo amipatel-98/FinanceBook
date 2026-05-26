@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/book/' + bookId"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Reports</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-content">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{ bookName }}</ion-card-title>
+        <ion-card-subtitle>Generate &amp; download reports</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="stacked">Report Type</ion-label>
+          <ion-select [(ngModel)]="reportType" (ionChange)="generate()">
+            <ion-select-option *ngFor="let t of reportTypes" [value]="t.value">{{ t.label }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <div class="date-row">
+          <ion-item>
+            <ion-label position="stacked">From</ion-label>
+            <ion-input type="date" [(ngModel)]="dateFrom" (ionChange)="generate()"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">To</ion-label>
+            <ion-input type="date" [(ngModel)]="dateTo" (ionChange)="generate()"></ion-input>
+          </ion-item>
+        </div>
+        <ion-button expand="block" (click)="generate()">Refresh Report</ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="stats-grid" *ngIf="report">
+      <app-stat-card label="Total In" [value]="report.totalIn | currencyInr" variant="in" icon="arrow-down-circle-outline"></app-stat-card>
+      <app-stat-card label="Total Out" [value]="report.totalOut | currencyInr" variant="out" icon="arrow-up-circle-outline"></app-stat-card>
+      <app-stat-card label="Net Balance" [value]="report.netBalance | currencyInr" variant="net" icon="wallet-outline" class="stats-grid__full"></app-stat-card>
+    </div>
+
+    <div class="export-actions" *ngIf="report && permissions.canExportReports(bookId)">
+      <ion-button expand="block" color="success" (click)="export(ExportFormat.Excel)">
+        <ion-icon name="document-outline" slot="start"></ion-icon>
+        Download Excel
+      </ion-button>
+      <ion-button expand="block" color="danger" (click)="export(ExportFormat.Pdf)">
+        <ion-icon name="document-text-outline" slot="start"></ion-icon>
+        Download PDF
+      </ion-button>
+    </div>
+
+    <ion-list *ngIf="report?.rows?.length">
+      <ion-list-header>
+        <ion-label>Grouped Summary</ion-label>
+      </ion-list-header>
+      <ion-item *ngFor="let row of report!.rows">
+        <ion-label>
+          <h2>{{ row.label }}</h2>
+          <p>{{ row.count }} entries</p>
+        </ion-label>
+        <ion-note slot="end" class="report-note">
+          <span class="text-success">+{{ row.cashIn | currencyInr }}</span>
+          <span class="text-danger">-{{ row.cashOut | currencyInr }}</span>
+          <strong>={{ row.net | currencyInr }}</strong>
+        </ion-note>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

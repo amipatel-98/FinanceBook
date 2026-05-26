@@ -1,0 +1,7 @@
+{
+  "name": "cashbook",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

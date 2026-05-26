@@ -1,0 +1,114 @@
+<ion-header>
+  <ion-toolbar [color]="entry?.type === 'cash_in' ? 'success' : 'danger'">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/book/' + bookId"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ entry?.type === 'cash_in' ? 'Cash In' : 'Cash Out' }}</ion-title>
+    <ion-buttons slot="end" *ngIf="canEdit">
+      <ion-button (click)="openActions($event)" aria-label="More actions">
+        <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="entry">
+  <div class="page-content entry-detail">
+    <div class="amount-hero" [class.amount-hero--in]="entry.type === 'cash_in'" [class.amount-hero--out]="entry.type === 'cash_out'">
+      <span class="amount-hero__sign">{{ entry.type === 'cash_in' ? '+' : '−' }}</span>
+      <span class="amount-hero__value">{{ entry.amount | currencyInr }}</span>
+    </div>
+
+    <ion-list lines="full" class="detail-list">
+      <ion-item>
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-label>
+          <p>Contact</p>
+          <h2>{{ entry.contact }}</h2>
+          <p *ngIf="linkedContact">{{ linkedContact.countryCode }} {{ linkedContact.phone }}</p>
+          <ion-badge *ngIf="linkedContact" color="tertiary">{{ linkedContact.type | contactTypeLabel }}</ion-badge>
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+        <ion-label>
+          <p>Date</p>
+          <h2>{{ entry.date }}</h2>
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-icon name="pricetag-outline" slot="start"></ion-icon>
+        <ion-label>
+          <p>Category</p>
+          <h2>{{ entry.category }}</h2>
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-icon name="wallet-outline" slot="start"></ion-icon>
+        <ion-label>
+          <p>Payment Mode</p>
+          <h2>{{ entry.paymentMode | paymentModeLabel }}</h2>
+        </ion-label>
+      </ion-item>
+      <ion-item *ngIf="entry.remark">
+        <ion-icon name="chatbubble-outline" slot="start"></ion-icon>
+        <ion-label>
+          <p>Remark</p>
+          <h2>{{ entry.remark }}</h2>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <div class="detail-section" *ngIf="entry.customFields.length">
+      <h3>Custom Fields</h3>
+      <ion-list lines="none">
+        <ion-item *ngFor="let field of entry.customFields">
+          <ion-label>
+            <p>{{ field.key }}</p>
+            <h3>{{ field.value }}</h3>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <div class="detail-section" *ngIf="entry.attachments.length">
+      <h3>Attachments ({{ entry.attachments.length }})</h3>
+      <app-attachment-list [attachments]="entry.attachments"></app-attachment-list>
+    </div>
+
+    <ion-card class="audit-card">
+      <ion-card-header>
+        <ion-card-title>Activity</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="audit-row">
+          <ion-icon name="add-circle-outline" color="medium"></ion-icon>
+          <div>
+            <strong>Created by</strong>
+            <p>{{ getUserName(entry.createdBy) }}</p>
+            <small>{{ entry.createdAt | datetimeDisplay }}</small>
+          </div>
+        </div>
+        <div class="audit-row" *ngIf="wasEdited">
+          <ion-icon name="create-outline" color="medium"></ion-icon>
+          <div>
+            <strong>Last edited by</strong>
+            <p>{{ getUserName(entry.updatedBy || entry.createdBy) }}</p>
+            <small>{{ entry.updatedAt | datetimeDisplay }}</small>
+          </div>
+        </div>
+        <div class="audit-row audit-row--muted" *ngIf="!wasEdited">
+          <ion-icon name="information-circle-outline" color="medium"></ion-icon>
+          <div>
+            <p>Not edited since creation</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button *ngIf="canEdit" expand="block" class="edit-btn" (click)="editEntry()">
+      <ion-icon name="create-outline" slot="start"></ion-icon>
+      Edit Entry
+    </ion-button>
+  </div>
+</ion-content>

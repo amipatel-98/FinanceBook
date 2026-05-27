@@ -2,7 +2,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.cashbook.app',
-  appName: 'FinanceBook',
+  appName: 'Blurbee Book',
   webDir: 'dist/cashbook',
   server: {
     androidScheme: 'https'

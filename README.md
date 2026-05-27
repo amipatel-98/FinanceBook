@@ -1,4 +1,4 @@
-# CashBook
+# Blurbee Book
 
 A cross-platform cash book application built with **Angular 16** and **Ionic 7**. Track cash in/out per book, manage members with role-based access, and export reports — all with **dummy data** stored in the browser (no backend required).
 
